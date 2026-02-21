@@ -1,9 +1,9 @@
-
-# Validated .gitignore
 node_modules/
 dist/
+build/
 dist-electron/
 release/
+test-results/
 .DS_Store
 .env
 .env.local
