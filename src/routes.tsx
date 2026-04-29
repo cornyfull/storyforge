@@ -55,6 +55,14 @@ export const router = createBrowserRouter([
     ],
   },
   {
+    path: "/portfolio",
+    lazy: async () => {
+      const { FolderPortfolio } = await import("./components/storyforge/FolderPortfolio");
+      return { Component: FolderPortfolio };
+    },
+    hydrateFallbackElement: <HydrateFallback />,
+  },
+  {
     path: "/shared/:shareId",
     lazy: async () => {
       const { SharedViewer } = await import("./components/storyforge/SharedViewer");

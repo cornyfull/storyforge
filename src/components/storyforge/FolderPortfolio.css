@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* ─── Page wrapper ─────────────────────────────────────────── */
+.fp-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0a0503;
+  background-image:
+    radial-gradient(ellipse 75% 90% at 82% 50%, #d83820 0%, #8a180a 42%, transparent 70%);
+  padding: 30px;
+  font-family: 'Space Mono', 'Courier New', monospace;
+  box-sizing: border-box;
+}
+
+/* ─── Card container ────────────────────────────────────────── */
+.fp-container {
+  --card-bg: #E9E9E4;
+  background: var(--card-bg);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 1200px;
+  min-height: 680px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ─── Header / nav ──────────────────────────────────────────── */
+.fp-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 30px 42px 0;
+}
+
+.fp-logo {
+  font-family: 'Caveat', cursive;
+  font-size: 36px;
+  font-weight: 700;
+  color: #1a1a18;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.fp-nav-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.fp-nav-col span {
+  font-family: 'Space Mono', 'Courier New', monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  color: #1a1a18;
+  line-height: 1.75;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.fp-nav-label {
+  font-weight: 700 !important;
+  margin-bottom: 1px;
+}
+
+/* ─── Main ──────────────────────────────────────────────────── */
+.fp-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* ─── Folder grid ───────────────────────────────────────────── */
+.fp-folders {
+  display: flex;
+  flex-direction: column;
+}
+
+.fp-row {
+  display: flex;
+}
+
+/* ─── Individual folder ─────────────────────────────────────── */
+.fp-folder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  position: relative;
+}
+
+/* ─── Folder tab ─────────────────────────────────────────────── */
+.fp-tab {
+  width: 38%;
+  height: 28px;
+  background: var(--folder-color);
+  border-radius: 7px 7px 0 0;
+  position: relative;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+/* concave notch at right edge of tab */
+.fp-tab::after {
+  content: '';
+  position: absolute;
+  right: -14px;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  background: var(--card-bg);
+  border-radius: 0 0 0 7px;
+}
+
+/* ─── Folder body ────────────────────────────────────────────── */
+.fp-body {
+  flex: 1;
+  background: var(--folder-color);
+  padding: 16px 30px 34px;
+  position: relative;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* ─── Hover image preview ────────────────────────────────────── */
+.fp-preview {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 220px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.fp-preview-img {
+  position: absolute;
+  width: 90px;
+  height: 120px;
+  overflow: hidden;
+  opacity: 0;
+  border-radius: 2px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  will-change: transform, opacity;
+}
+
+.fp-preview-img:nth-child(1) {
+  left: 0;
+  top: 20px;
+}
+
+.fp-preview-img:nth-child(2) {
+  left: 70px;
+  top: 0;
+}
+
+.fp-preview-img:nth-child(3) {
+  left: 140px;
+  top: 20px;
+}
+
+.fp-preview-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─── Folder text ────────────────────────────────────────────── */
+.fp-info {
+  position: relative;
+  z-index: 1;
+}
+
+.fp-index {
+  font-size: 10px;
+  font-weight: 400;
+  color: #1a1a18;
+  margin: 0 0 6px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.fp-name {
+  font-family: 'Space Mono', 'Courier New', monospace;
+  font-size: clamp(24px, 3vw, 50px);
+  font-weight: 700;
+  color: #1a1a18;
+  line-height: 1;
+  margin: 0;
+  letter-spacing: -0.02em;
+  transition: color 0.3s ease;
+}
+
+/* ─── Disabled state (non-hovered folders) ───────────────────── */
+.fp-folder.disabled .fp-name {
+  color: rgba(26, 26, 24, 0.3);
+}
